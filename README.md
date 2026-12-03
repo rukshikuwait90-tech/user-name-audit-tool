@@ -20,6 +20,9 @@ python -m pip install -r requirements.txt
 
 ```bash
 PYTHONPATH=src python -m username_audit.cli YOUR_USERNAME
+
+# Save an HTML report
+PYTHONPATH=src python -m username_audit.cli YOUR_USERNAME --html reports/report.html
 ```
 
 ## Testing
