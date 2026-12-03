@@ -66,6 +66,12 @@ def main() -> None:
         metavar="FILE",
         help="Save an HTML report to FILE",
     )
+    parser.add_argument(
+        "--json",
+        dest="json_file",
+        metavar="FILE",
+        help="Save a JSON report to FILE",
+    )
     args = parser.parse_args()
 
     try:
@@ -74,6 +80,15 @@ def main() -> None:
         parser.error(str(error))
 
     print(json.dumps(results, indent=2))
+
+    if args.json_file:
+        json_path = Path(args.json_file)
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        json_path.write_text(
+            json.dumps(results, indent=2),
+            encoding="utf-8",
+        )
+        print(f"JSON report saved to: {args.json_file}")
 
     if args.html:
         report = create_html_report(args.username, results)
