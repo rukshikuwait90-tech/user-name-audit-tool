@@ -16,7 +16,8 @@ def create_html_report(username: str, results: dict) -> str:
 
         rows.append(
             f"<tr><td>{html.escape(site)}</td>"
-            f"<td><a href=\"{url}\" target=\"_blank\" rel=\"noopener\">Open profile URL</a></td>"
+            f"<td><a href=\"{url}\" target=\"_blank\" rel=\"noopener\">"
+            f"Open profile URL</a></td>"
             f"<td>{status}</td><td>{match}</td></tr>"
         )
 
@@ -55,6 +56,12 @@ def main() -> None:
     )
     parser.add_argument("username", help="Username to check")
     parser.add_argument(
+        "--timeout",
+        type=int,
+        default=10,
+        help="Request timeout in seconds (default: 10)",
+    )
+    parser.add_argument(
         "--html",
         metavar="FILE",
         help="Save an HTML report to FILE",
@@ -62,7 +69,7 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        results = check_username(args.username)
+        results = check_username(args.username, timeout=args.timeout)
     except ValueError as error:
         parser.error(str(error))
 
